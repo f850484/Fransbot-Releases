@@ -29,7 +29,7 @@ FransReplay lets you seek through a replay or continue playing from it. You can 
 
 ## Installation
 
-Fransbot is not currently distributed as a standard OpenRA Mod SDK installer. It includes changes to OpenRA game/engine code, including the replay and takeover systems, and is tied to a specific OpenRA playtest. The current RC7 package therefore uses a separate launcher and requires the matching OpenRA installation. We are investigating whether the standard Mod SDK packaging can support these changes without losing functionality.
+RC7 uses a separate launcher for two engine configurations. Ordinary play runs the Fransbot Red Alert profiles on the official OpenRA playtest. AI seat takeover uses an isolated copy with changes to OpenRA’s controller, save and replay code. Dropping the AI files into stock Red Alert would omit takeover support. A Mod SDK installer would need custom integration for both modes, existing Red Alert content and the optional Balance Iteration rules. RC7 keeps the Windows ZIP and launcher.
 
 1. Install the supported [OpenRA playtest](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026) and set up Red Alert content.
 2. Download the Fransbot Windows ZIP from Releases.
