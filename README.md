@@ -14,40 +14,26 @@ FransReplay lets you seek through a replay or continue playing from it. You can 
 
 ## Download
 
-**Current version: Release Candidate 7 (RC7)**
+**Current prerelease:** Fransbot Rearmed RC8 for Windows x64.
 
-[Download RC7 for Windows (ZIP)](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.7/Fransbot-1.32.0-rc.7-Windows-ReadyToRun.zip)
-
-[RC7 release notes, source code and checksums](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.7)
-
-## Requirements
-
-- Windows x64
-- OpenRA Red Alert – Playtest 20261026
-- Red Alert game content (installed separately)
-- Standard OpenRA rules, or optional Balance Iteration 5.9
+- [Windows SDK installer](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-SDK-Setup.exe)
+- [Portable ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-ReadyToRun.zip)
+- [Release notes, corresponding source and checksums](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.8)
+- [Previous RC7 release and downloads](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.7)
 
 ## Installation
 
-RC7 uses a separate launcher for two engine configurations. Ordinary play runs the Fransbot Red Alert profiles on the official OpenRA playtest. AI seat takeover uses an isolated copy with changes to OpenRA’s controller, save and replay code. Dropping the AI files into stock Red Alert would omit takeover support. A Mod SDK installer would need custom integration for both modes, existing Red Alert content and the optional Balance Iteration rules. RC7 keeps the Windows ZIP and launcher.
+Install the official OpenRA playtest-20261026 for Windows x64 and set up its Red Alert game content. Run the SDK installer, then open **Play Fransbot** from the Start menu. For the portable edition, extract the ZIP and open **Play-Fransbot.bat**.
 
-1. Install the supported [OpenRA playtest](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026) and set up Red Alert content.
-2. Download the Fransbot Windows ZIP from Releases.
-3. Extract the ZIP into a folder.
-4. Run `Play-Fransbot.bat`.
-5. Start a skirmish and choose Native OpenRA or Balance Iteration in the Fransbot menu.
+Both editions verify the exact playtest files they read from your existing installation, including the original Red Alert font. Permission to redistribute the font remains unresolved. The RC8 downloads obtain it from your local installation.
 
-Balance Iteration 5.9 is optional. To use it, run `Install-BI.bat` first, then select BI before entering the skirmish lobby. You can play BI games on generated maps too. Both rulesets offer all ten Fransbot personalities.
+Native Red Alert works offline once content is installed. To use optional Balance Iteration 5.10.0, choose **Install Balance Iteration** or run **Install-BI.bat**, then select the BI profile. All ten personalities are available in both profiles.
 
-## FransReplay
+## FransReplay and multiplayer
 
-Use Replay to watch a recording, or FransReplay to seek through it and continue playing as the original human player. To take over an AI player in a supported local replay or save, start `Take-Over.bat` first. Use `Play-Fransbot.bat` for multiplayer.
+Use **Replay** to watch a recording or **FransReplay** to seek and continue as the original human player. For local AI takeover from a supported replay or save, open **FransReplay Takeover** or **Take-Over.bat**. Use **Play Fransbot** for multiplayer and have every player select a matching Fransbot rules profile.
 
-## Development status
-
-Fransbot is still experimental. Bugs, strange decisions, performance issues and unexpected behavior are possible.
-
-Short two-player LAN sessions have been tested. Long matches and online multiplayer have not yet been fully tested. Some AI personalities still need fine-tuning.
+RC8 saves the specialist production timers used by engineer demand. Both engine configurations use the [independent squad evaluator](https://github.com/f850484/OpenRA-FuzzyInference), which removes the previous fuzzy library dependency. Its benchmark measures the evaluator itself.
 
 ## Feedback and bug reports
 
