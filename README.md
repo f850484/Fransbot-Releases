@@ -2,21 +2,20 @@
 
 Fransbot is an experimental computer opponent for OpenRA Red Alert. Fight against it, play alongside it, or take over a game yourself.
 
-## RC12 for Windows
+## RC13 for Windows
 
-**Version 1.32.0-rc.12 | OpenRA Playtest 20261026 | Windows x64**
+**Version 1.32.0-rc.13 | OpenRA Playtest 20261026 | Windows x64**
 
-[Windows installer](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.12/Fransbot-1.32.0-rc.12-Windows-SDK-Setup.exe) · [Portable ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.12/Fransbot-1.32.0-rc.12-Windows-ReadyToRun.zip) · [Release notes and source](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.12)
+[Windows installer](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.13/Fransbot-1.32.0-rc.13-Windows-SDK-Setup.exe) · [Portable ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.13/Fransbot-1.32.0-rc.13-Windows-ReadyToRun.zip) · [Release notes and source](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.13)
 
 ### What's new?
 
-RC12 combines the bridge fix and further Ground RAID performance work. Ground armies can avoid repeatedly preparing approaches already disproved by native pathfinding in the current assessment. Fransbot can send an available engineer to repair an observed destroyed legacy bridge if actual native route checks prove it blocks an attack and the approach is safe. It checks the route again after repair. This is not a universal frame-rate fix; late-game pauses remain possible. Modern bridges, guard/wall clearance and new husk behavior are outside RC12.
-
+RC13 keeps the RC12 Ground RAID improvements and improves three everyday situations. Engineers can wait for an observed static guard blocking a legacy bridge repair to be removed, then reassess the route and only repair after reaching the approved endpoint. The bot can request a support mechanic for a visible, realistically recoverable local wreck. New saves preserve SpecOps scan timing; older compatible saves use a steady fallback. Automatic wall clearance and modern bridge support are not included.
 Balance Iteration still has one separate **BI-bot**, designed for the pinned BI 6.0 development rules rather than reusing the Native personalities. It is an experimental opponent. Supply-truck logistics still need work, and some older BI custom maps are incompatible.
 
 ## Play your way
 
-In **Native Red Alert**, choose from ten Fransbot personalities: Balanced, Raid, Fort, Air, Crawler, Duel, Horde, Fleet, Tech and Civil. RC12 retains the legacy bridge repair capability from RC11 and improves Ground RAID performance; the ten personalities otherwise retain their existing tactics. Play alongside them and use Allied Beacons to request SECURE, RAID or SUPPLY from your AI allies.
+In **Native Red Alert**, choose from ten Fransbot personalities: Balanced, Raid, Fort, Air, Crawler, Duel, Horde, Fleet, Tech and Civil. RC13 retains the Ground RAID performance work from RC12; the ten personalities otherwise keep their existing tactics. Play alongside them and use Allied Beacons to request SECURE, RAID or SUPPLY from your AI allies.
 
 For **Balance Iteration**, run the optional BI installer and select Balance Iteration in the Skirmish menu. There is only BI-bot in this profile. Native is not changed. The BI 6.0 development snapshot is not the final stable BI release.
 
@@ -32,7 +31,7 @@ Native works offline after content setup. To use BI, choose **Install Balance It
 
 ## Feedback
 
-RC12 is a release candidate. We welcome reports about actual games, performance or installation. Please include the version, rules profile, map, what happened, and the replay/debug log if available. [Report an issue](https://github.com/f850484/OpenRA-Fransbot/issues).
+RC13 is a release candidate. We welcome reports about actual games, performance or installation. Please include the version, rules profile, map, what happened, and the replay/debug log if available. [Report an issue](https://github.com/f850484/OpenRA-Fransbot/issues).
 
 Fransbot is licensed under GPL-3.0-or-later. [Development repository](https://github.com/f850484/OpenRA-Fransbot) · [All releases and corresponding sources](https://github.com/f850484/Fransbot-Releases/releases).
 
