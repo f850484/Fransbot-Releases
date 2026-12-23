@@ -1,125 +1,37 @@
 # Fransbot: Rearmed
 
-**An experimental AI opponent for OpenRA Red Alert. Fight against it, fight alongside it, or take command yourself.**
+Fransbot is an experimental computer opponent for OpenRA Red Alert. Fight against it, play alongside it, or take over a game yourself.
 
-Fransbot is designed to provide a challenging, believable and entertaining skirmish experience without cheating. Instead of relying on scripted attack waves, it uses strategic objectives, independent commanders and battlefield information to decide how to expand, defend and attack.
+## RC10 for Windows
 
-## RC8 is here!
+**Version 1.32.0-rc.10 | OpenRA Playtest 20261026 | Windows x64**
 
-**Version 1.32.0-rc.8 | OpenRA Playtest 20261026 | Windows x64**
+[Windows installer](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.10/Fransbot-1.32.0-rc.10-Windows-SDK-Setup.exe) · [Portable ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.10/Fransbot-1.32.0-rc.10-Windows-ReadyToRun.zip) · [Release notes and source](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.10)
 
-[**Download the Windows installer**](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-SDK-Setup.exe) |
-[Portable ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-ReadyToRun.zip) |
-[Release notes and source code](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.8)
+### What's new?
 
-RC8 focuses on easier installation, compatibility and a more reliable foundation for future AI development.
+Long matches should feel smoother. Ground armies no longer keep repeating path searches that have already been proven impossible. In a ten-bot Europe test, failed RAID path searches fell by more than 98%. There can still be occasional late-game pauses; this is not a universal frame-rate improvement.
 
-### What's new in RC8?
-
-- **Windows SDK installer:** Install Fransbot with a familiar setup wizard, Start menu shortcuts and an uninstaller. The portable ZIP is still available.
-- **Balance Iteration 5.10.0:** Updated support for the latest pinned BI rules, including the faction-specific spy restrictions on fake production buildings.
-- **Improved save/load behavior:** Specialist production timers are now saved and restored instead of being reinitialized when loading a game.
-- **Independent fuzzy inference:** The former FuzzyLogicLibrary dependency has been replaced in both the ordinary play and local takeover engines. The new evaluator is licensed under GPL-3.0-or-later.
-- **Extensive regression testing:** Native Red Alert, BI, all ten Fransbot personalities, stock bots, Allied Beacon commands, multiplayer and FransReplay have been tested.
+Balance Iteration now has one separate **BI-bot**, designed for the pinned BI 6.0 development rules rather than reusing the Native personalities. It is an experimental opponent. Supply-truck logistics still need work, and some older BI custom maps are incompatible.
 
 ## Play your way
 
-### Ten AI personalities
+In **Native Red Alert**, choose from ten Fransbot personalities: Balanced, Raid, Fort, Air, Crawler, Duel, Horde, Fleet, Tech and Civil. They keep their existing tactical behavior in RC10. Play alongside them and use Allied Beacons to request SECURE, RAID or SUPPLY from your AI allies.
 
-Choose from ten different AI personalities in the skirmish or multiplayer lobby. Each has its own strategic approach, from aggressive attacks to defensive play and specialized forces.
+For **Balance Iteration**, run the optional BI installer and select Balance Iteration in the Skirmish menu. There is only BI-bot in this profile. Native is not changed. The BI 6.0 development snapshot is not the final stable BI release.
 
-| | | |
-| --- | --- | --- |
-| Balanced | Raid | Fort |
-| Air | Crawler | Duel |
-| Horde | Fleet | Tech |
-| Civil | | |
-
-All ten are available in both Native Red Alert and Balance Iteration 5.10.0.
-
-### Give orders to your AI allies
-
-Fransbot is not just an opponent. You can play alongside it and use Allied Beacons to coordinate with your AI teammates:
-
-| Place a beacon on... | Request |
-| --- | --- |
-| A location on the battlefield | **SECURE:** Secure the area. |
-| An enemy building | **RAID:** Attack the target. |
-| One of your own buildings | **SUPPLY:** Send financial support. |
-
-### Replay it. Continue it. Take over.
-
-FransReplay lets you revisit a match from a different perspective:
-
-- **Replay:** Watch a recording.
-- **FransReplay:** Seek through a replay and continue playing as the original human player.
-- **FransReplay Takeover:** Take control of an AI player in a supported local replay or save.
-
-Use the ordinary **Play Fransbot** launcher for multiplayer, with matching Fransbot rules profiles on all clients. Use the separate takeover launcher for local AI seat transfers.
+FransReplay lets you watch and seek recordings, or use the separate Takeover launcher to take control of an AI player in supported local replays and saves. Multiplayer requires matching releases and profiles. The Fransworld campaign map remains a non-playable preview under Single Player > Missions.
 
 ## Installation
 
-**Requirement:** Install the official [OpenRA Playtest 20261026](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026) for Windows x64 and set up its Red Alert game content first. Both Fransbot distributions require this existing installation.
+1. Install the official [OpenRA Playtest 20261026](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026) for Windows x64 and complete its Red Alert content setup.
+2. Download the installer and run it, or extract the entire portable ZIP.
+3. Open **Play Fransbot** from the Start menu, or run **Play-Fransbot.bat** in the portable folder.
 
-### Option 1: Windows installer (recommended)
+Native works offline after content setup. To use BI, choose **Install Balance Iteration** or run **Install-BI.bat**. Only after your consent, the installer obtains the exact pinned text rules directly from the [Balance Iteration author](https://github.com/tttppp/ora-balance-iteration/tree/9d3d1b8217f7834af92c102a171a98032edac83e). No BI rules, artwork or audio are bundled here. Red Alert game data and fonts come from your existing OpenRA installation. Keep RC9 if you want to open legacy BI 5.10 replays or maps that assume the previous bots.
 
-1. Download the [RC8 Windows SDK installer](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-SDK-Setup.exe).
-2. Run the installer.
-3. Open **Play Fransbot** from the Start menu.
+## Feedback
 
-### Option 2: Portable ZIP
+RC10 is a release candidate. We welcome reports about actual games, performance or installation. Please include the version, rules profile, map, what happened, and the replay/debug log if available. [Report an issue](https://github.com/f850484/OpenRA-Fransbot/issues).
 
-1. Download the [RC8 ReadyToRun ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-ReadyToRun.zip).
-2. Extract the archive.
-3. Run **Play-Fransbot.bat**.
-
-To use optional Balance Iteration 5.10.0, choose **Install Balance Iteration** or run **Install-BI.bat**, then select the BI profile.
-
-For local AI takeover, open **FransReplay Takeover** or run **Take-Over.bat**.
-
-Native Red Alert works offline once content is installed. Both editions verify the exact playtest files they read from your existing installation, including the original Red Alert title font. Permission to redistribute that font remains unresolved, so the RC8 packages obtain it from your local installation rather than bundling it.
-
-## Under the hood: a smaller fuzzy evaluator
-
-RC8 replaces the original fuzzy library with a lightweight C# implementation tailored to OpenRA's two built-in inference policies, Default and Rush. The primary motivation was licensing; the performance improvement was a welcome bonus.
-
-The replacement matched the original in **6,427,976 comparisons across the two engine configurations, with zero observed mismatches**. Earlier per-call benchmarks measured approximately 32x faster Default evaluation and 93x faster Rush evaluation, with zero managed allocations per call.
-
-These figures describe the fuzzy evaluator, not Fransbot or the entire game engine.
-
-The implementation, mathematical specification, tests and integration guide are available separately at [OpenRA-FuzzyInference](https://github.com/f850484/OpenRA-FuzzyInference).
-
-## Release validation and known limitations
-
-RC8 passed the following validation:
-
-- All ten Fransbot personalities and four stock bots, in Native RA and BI.
-- Eight two-client synchronization tests through 3,000 world ticks each.
-- Two reloads of the same RC8 save with matching state and replay packets through tick 720.
-- Long-running matches on Pitfight, Chernobyl and Ore Gardens.
-- FransReplay, local AI takeover and Allied Beacon fixtures.
-- Independent reproduction of all 96 installed payload files.
-- Installation, launch, normal exit and uninstallation checks on the published Windows downloads (uninstallation applies to the installer).
-
-RC8 is still an experimental prerelease. A reloaded game may develop differently from an uninterrupted match, an inherited limitation also observed in RC7. Matching multiplayer profiles are required. Replay and save compatibility depends on the supported recording and rules profile. Linux and macOS have not been validated for this release.
-
-## Downloads and source code
-
-| File | Download |
-| --- | --- |
-| Windows SDK installer | [EXE](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-SDK-Setup.exe) |
-| Portable ReadyToRun | [ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-Windows-ReadyToRun.zip) |
-| Corresponding source | [Source ZIP](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/Fransbot-1.32.0-rc.8-SOURCE.zip) |
-| SHA-256 checksums | [SHA256SUMS.txt](https://github.com/f850484/Fransbot-Releases/releases/download/v1.32.0-rc.8/SHA256SUMS.txt) |
-
-[Previous RC7 release and downloads](https://github.com/f850484/Fransbot-Releases/releases/tag/v1.32.0-rc.7) remain available.
-
-## Feedback and bug reports
-
-Feedback is always welcome! If Fransbot does something unexpected, please report it through [GitHub Issues](https://github.com/f850484/Fransbot-Releases/issues). A description of what happened, your map and settings, and a replay or log if available are all helpful.
-
-## About this repository
-
-This public repository hosts Fransbot releases and feedback. Development happens in a private repository, and matching source code is included with each release. Use the corresponding source ZIP listed above, rather than GitHub's automatically generated repository source archives.
-
-Fransbot is an independent community project, not an official OpenRA release.
+Fransbot is licensed under GPL-3.0-or-later. [Development repository](https://github.com/f850484/OpenRA-Fransbot) · [All releases and corresponding sources](https://github.com/f850484/Fransbot-Releases/releases).
